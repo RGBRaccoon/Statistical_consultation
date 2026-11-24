@@ -1,0 +1,815 @@
+{
+  "file": "stock_sample_2026-09-02_000050.html",
+  "code": "000050",
+  "name": "경방",
+  "page_date": "2026.09.02 기준(KRX 장마감)",
+  "market": "코스피",
+  "sector": "섬유,의류,신발,호화품",
+  "sector_code": "274",
+  "cap_display": "2,248 억원",
+  "cap_100mn": 2248,
+  "pbr": "0.26",
+  "bps_period": "2026.06",
+  "financials": [
+    {
+      "metric": "매출액",
+      "period_type": "최근 연간 실적",
+      "period": "2023.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "3935"
+    },
+    {
+      "metric": "매출액",
+      "period_type": "최근 연간 실적",
+      "period": "2024.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "3973"
+    },
+    {
+      "metric": "매출액",
+      "period_type": "최근 연간 실적",
+      "period": "2025.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "4125"
+    },
+    {
+      "metric": "매출액",
+      "period_type": "최근 연간 실적",
+      "period": "2026.12",
+      "estimate": true,
+      "basis": "IFRS연결",
+      "value": ""
+    },
+    {
+      "metric": "매출액",
+      "period_type": "최근 분기 실적",
+      "period": "2025.06",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "951"
+    },
+    {
+      "metric": "매출액",
+      "period_type": "최근 분기 실적",
+      "period": "2025.09",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "969"
+    },
+    {
+      "metric": "매출액",
+      "period_type": "최근 분기 실적",
+      "period": "2025.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "1182"
+    },
+    {
+      "metric": "매출액",
+      "period_type": "최근 분기 실적",
+      "period": "2026.03",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "1110"
+    },
+    {
+      "metric": "매출액",
+      "period_type": "최근 분기 실적",
+      "period": "2026.06",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "1171"
+    },
+    {
+      "metric": "매출액",
+      "period_type": "최근 분기 실적",
+      "period": "2026.09",
+      "estimate": true,
+      "basis": "IFRS연결",
+      "value": ""
+    },
+    {
+      "metric": "영업이익",
+      "period_type": "최근 연간 실적",
+      "period": "2023.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "160"
+    },
+    {
+      "metric": "영업이익",
+      "period_type": "최근 연간 실적",
+      "period": "2024.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "334"
+    },
+    {
+      "metric": "영업이익",
+      "period_type": "최근 연간 실적",
+      "period": "2025.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "460"
+    },
+    {
+      "metric": "영업이익",
+      "period_type": "최근 연간 실적",
+      "period": "2026.12",
+      "estimate": true,
+      "basis": "IFRS연결",
+      "value": ""
+    },
+    {
+      "metric": "영업이익",
+      "period_type": "최근 분기 실적",
+      "period": "2025.06",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "55"
+    },
+    {
+      "metric": "영업이익",
+      "period_type": "최근 분기 실적",
+      "period": "2025.09",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "107"
+    },
+    {
+      "metric": "영업이익",
+      "period_type": "최근 분기 실적",
+      "period": "2025.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "189"
+    },
+    {
+      "metric": "영업이익",
+      "period_type": "최근 분기 실적",
+      "period": "2026.03",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "178"
+    },
+    {
+      "metric": "영업이익",
+      "period_type": "최근 분기 실적",
+      "period": "2026.06",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "112"
+    },
+    {
+      "metric": "영업이익",
+      "period_type": "최근 분기 실적",
+      "period": "2026.09",
+      "estimate": true,
+      "basis": "IFRS연결",
+      "value": ""
+    },
+    {
+      "metric": "영업이익률",
+      "period_type": "최근 연간 실적",
+      "period": "2023.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "4.06"
+    },
+    {
+      "metric": "영업이익률",
+      "period_type": "최근 연간 실적",
+      "period": "2024.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "8.42"
+    },
+    {
+      "metric": "영업이익률",
+      "period_type": "최근 연간 실적",
+      "period": "2025.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "11.15"
+    },
+    {
+      "metric": "영업이익률",
+      "period_type": "최근 연간 실적",
+      "period": "2026.12",
+      "estimate": true,
+      "basis": "IFRS연결",
+      "value": ""
+    },
+    {
+      "metric": "영업이익률",
+      "period_type": "최근 분기 실적",
+      "period": "2025.06",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "5.78"
+    },
+    {
+      "metric": "영업이익률",
+      "period_type": "최근 분기 실적",
+      "period": "2025.09",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "11.07"
+    },
+    {
+      "metric": "영업이익률",
+      "period_type": "최근 분기 실적",
+      "period": "2025.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "16.02"
+    },
+    {
+      "metric": "영업이익률",
+      "period_type": "최근 분기 실적",
+      "period": "2026.03",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "16.05"
+    },
+    {
+      "metric": "영업이익률",
+      "period_type": "최근 분기 실적",
+      "period": "2026.06",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "9.54"
+    },
+    {
+      "metric": "영업이익률",
+      "period_type": "최근 분기 실적",
+      "period": "2026.09",
+      "estimate": true,
+      "basis": "IFRS연결",
+      "value": ""
+    },
+    {
+      "metric": "ROE(지배주주)",
+      "period_type": "최근 연간 실적",
+      "period": "2023.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "-1.80"
+    },
+    {
+      "metric": "ROE(지배주주)",
+      "period_type": "최근 연간 실적",
+      "period": "2024.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "3.15"
+    },
+    {
+      "metric": "ROE(지배주주)",
+      "period_type": "최근 연간 실적",
+      "period": "2025.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "6.03"
+    },
+    {
+      "metric": "ROE(지배주주)",
+      "period_type": "최근 연간 실적",
+      "period": "2026.12",
+      "estimate": true,
+      "basis": "IFRS연결",
+      "value": ""
+    },
+    {
+      "metric": "ROE(지배주주)",
+      "period_type": "최근 분기 실적",
+      "period": "2025.06",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "4.28"
+    },
+    {
+      "metric": "ROE(지배주주)",
+      "period_type": "최근 분기 실적",
+      "period": "2025.09",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "5.71"
+    },
+    {
+      "metric": "ROE(지배주주)",
+      "period_type": "최근 분기 실적",
+      "period": "2025.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "6.03"
+    },
+    {
+      "metric": "ROE(지배주주)",
+      "period_type": "최근 분기 실적",
+      "period": "2026.03",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "8.01"
+    },
+    {
+      "metric": "ROE(지배주주)",
+      "period_type": "최근 분기 실적",
+      "period": "2026.06",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "6.57"
+    },
+    {
+      "metric": "ROE(지배주주)",
+      "period_type": "최근 분기 실적",
+      "period": "2026.09",
+      "estimate": true,
+      "basis": "IFRS연결",
+      "value": ""
+    },
+    {
+      "metric": "부채비율",
+      "period_type": "최근 연간 실적",
+      "period": "2023.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "63.52"
+    },
+    {
+      "metric": "부채비율",
+      "period_type": "최근 연간 실적",
+      "period": "2024.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "59.86"
+    },
+    {
+      "metric": "부채비율",
+      "period_type": "최근 연간 실적",
+      "period": "2025.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "54.67"
+    },
+    {
+      "metric": "부채비율",
+      "period_type": "최근 연간 실적",
+      "period": "2026.12",
+      "estimate": true,
+      "basis": "IFRS연결",
+      "value": ""
+    },
+    {
+      "metric": "부채비율",
+      "period_type": "최근 분기 실적",
+      "period": "2025.06",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "56.77"
+    },
+    {
+      "metric": "부채비율",
+      "period_type": "최근 분기 실적",
+      "period": "2025.09",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "56.42"
+    },
+    {
+      "metric": "부채비율",
+      "period_type": "최근 분기 실적",
+      "period": "2025.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "54.67"
+    },
+    {
+      "metric": "부채비율",
+      "period_type": "최근 분기 실적",
+      "period": "2026.03",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "53.74"
+    },
+    {
+      "metric": "부채비율",
+      "period_type": "최근 분기 실적",
+      "period": "2026.06",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "54.32"
+    },
+    {
+      "metric": "부채비율",
+      "period_type": "최근 분기 실적",
+      "period": "2026.09",
+      "estimate": true,
+      "basis": "IFRS연결",
+      "value": ""
+    },
+    {
+      "metric": "EPS(원)",
+      "period_type": "최근 연간 실적",
+      "period": "2023.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "-491"
+    },
+    {
+      "metric": "EPS(원)",
+      "period_type": "최근 연간 실적",
+      "period": "2024.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "861"
+    },
+    {
+      "metric": "EPS(원)",
+      "period_type": "최근 연간 실적",
+      "period": "2025.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "1728"
+    },
+    {
+      "metric": "EPS(원)",
+      "period_type": "최근 연간 실적",
+      "period": "2026.12",
+      "estimate": true,
+      "basis": "IFRS연결",
+      "value": ""
+    },
+    {
+      "metric": "EPS(원)",
+      "period_type": "최근 분기 실적",
+      "period": "2025.06",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "329"
+    },
+    {
+      "metric": "EPS(원)",
+      "period_type": "최근 분기 실적",
+      "period": "2025.09",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "580"
+    },
+    {
+      "metric": "EPS(원)",
+      "period_type": "최근 분기 실적",
+      "period": "2025.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "661"
+    },
+    {
+      "metric": "EPS(원)",
+      "period_type": "최근 분기 실적",
+      "period": "2026.03",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "747"
+    },
+    {
+      "metric": "EPS(원)",
+      "period_type": "최근 분기 실적",
+      "period": "2026.06",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "-80"
+    },
+    {
+      "metric": "EPS(원)",
+      "period_type": "최근 분기 실적",
+      "period": "2026.09",
+      "estimate": true,
+      "basis": "IFRS연결",
+      "value": ""
+    },
+    {
+      "metric": "BPS(원)",
+      "period_type": "최근 연간 실적",
+      "period": "2023.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "29623"
+    },
+    {
+      "metric": "BPS(원)",
+      "period_type": "최근 연간 실적",
+      "period": "2024.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "30489"
+    },
+    {
+      "metric": "BPS(원)",
+      "period_type": "최근 연간 실적",
+      "period": "2025.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "31241"
+    },
+    {
+      "metric": "BPS(원)",
+      "period_type": "최근 연간 실적",
+      "period": "2026.12",
+      "estimate": true,
+      "basis": "IFRS연결",
+      "value": ""
+    },
+    {
+      "metric": "BPS(원)",
+      "period_type": "최근 분기 실적",
+      "period": "2025.06",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "30843"
+    },
+    {
+      "metric": "BPS(원)",
+      "period_type": "최근 분기 실적",
+      "period": "2025.09",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "31473"
+    },
+    {
+      "metric": "BPS(원)",
+      "period_type": "최근 분기 실적",
+      "period": "2025.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "31241"
+    },
+    {
+      "metric": "BPS(원)",
+      "period_type": "최근 분기 실적",
+      "period": "2026.03",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "31849"
+    },
+    {
+      "metric": "BPS(원)",
+      "period_type": "최근 분기 실적",
+      "period": "2026.06",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "31763"
+    },
+    {
+      "metric": "BPS(원)",
+      "period_type": "최근 분기 실적",
+      "period": "2026.09",
+      "estimate": true,
+      "basis": "IFRS연결",
+      "value": ""
+    },
+    {
+      "metric": "주당배당금(원)",
+      "period_type": "최근 연간 실적",
+      "period": "2023.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "125"
+    },
+    {
+      "metric": "주당배당금(원)",
+      "period_type": "최근 연간 실적",
+      "period": "2024.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "150"
+    },
+    {
+      "metric": "주당배당금(원)",
+      "period_type": "최근 연간 실적",
+      "period": "2025.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "160"
+    },
+    {
+      "metric": "주당배당금(원)",
+      "period_type": "최근 연간 실적",
+      "period": "2026.12",
+      "estimate": true,
+      "basis": "IFRS연결",
+      "value": ""
+    },
+    {
+      "metric": "주당배당금(원)",
+      "period_type": "최근 분기 실적",
+      "period": "2025.06",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "-"
+    },
+    {
+      "metric": "주당배당금(원)",
+      "period_type": "최근 분기 실적",
+      "period": "2025.09",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": ""
+    },
+    {
+      "metric": "주당배당금(원)",
+      "period_type": "최근 분기 실적",
+      "period": "2025.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "160"
+    },
+    {
+      "metric": "주당배당금(원)",
+      "period_type": "최근 분기 실적",
+      "period": "2026.03",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": ""
+    },
+    {
+      "metric": "주당배당금(원)",
+      "period_type": "최근 분기 실적",
+      "period": "2026.06",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": ""
+    },
+    {
+      "metric": "주당배당금(원)",
+      "period_type": "최근 분기 실적",
+      "period": "2026.09",
+      "estimate": true,
+      "basis": "IFRS연결",
+      "value": ""
+    },
+    {
+      "metric": "시가배당률(%)",
+      "period_type": "최근 연간 실적",
+      "period": "2023.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "1.41"
+    },
+    {
+      "metric": "시가배당률(%)",
+      "period_type": "최근 연간 실적",
+      "period": "2024.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "2.36"
+    },
+    {
+      "metric": "시가배당률(%)",
+      "period_type": "최근 연간 실적",
+      "period": "2025.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "1.71"
+    },
+    {
+      "metric": "시가배당률(%)",
+      "period_type": "최근 연간 실적",
+      "period": "2026.12",
+      "estimate": true,
+      "basis": "IFRS연결",
+      "value": ""
+    },
+    {
+      "metric": "시가배당률(%)",
+      "period_type": "최근 분기 실적",
+      "period": "2025.06",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "-"
+    },
+    {
+      "metric": "시가배당률(%)",
+      "period_type": "최근 분기 실적",
+      "period": "2025.09",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": ""
+    },
+    {
+      "metric": "시가배당률(%)",
+      "period_type": "최근 분기 실적",
+      "period": "2025.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "1.71"
+    },
+    {
+      "metric": "시가배당률(%)",
+      "period_type": "최근 분기 실적",
+      "period": "2026.03",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": ""
+    },
+    {
+      "metric": "시가배당률(%)",
+      "period_type": "최근 분기 실적",
+      "period": "2026.06",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": ""
+    },
+    {
+      "metric": "시가배당률(%)",
+      "period_type": "최근 분기 실적",
+      "period": "2026.09",
+      "estimate": true,
+      "basis": "IFRS연결",
+      "value": ""
+    },
+    {
+      "metric": "배당성향(%)",
+      "period_type": "최근 연간 실적",
+      "period": "2023.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "-23.15"
+    },
+    {
+      "metric": "배당성향(%)",
+      "period_type": "최근 연간 실적",
+      "period": "2024.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "15.84"
+    },
+    {
+      "metric": "배당성향(%)",
+      "period_type": "최근 연간 실적",
+      "period": "2025.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "8.78"
+    },
+    {
+      "metric": "배당성향(%)",
+      "period_type": "최근 연간 실적",
+      "period": "2026.12",
+      "estimate": true,
+      "basis": "IFRS연결",
+      "value": ""
+    },
+    {
+      "metric": "배당성향(%)",
+      "period_type": "최근 분기 실적",
+      "period": "2025.06",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "-"
+    },
+    {
+      "metric": "배당성향(%)",
+      "period_type": "최근 분기 실적",
+      "period": "2025.09",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "-"
+    },
+    {
+      "metric": "배당성향(%)",
+      "period_type": "최근 분기 실적",
+      "period": "2025.12",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "22.94"
+    },
+    {
+      "metric": "배당성향(%)",
+      "period_type": "최근 분기 실적",
+      "period": "2026.03",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": "-"
+    },
+    {
+      "metric": "배당성향(%)",
+      "period_type": "최근 분기 실적",
+      "period": "2026.06",
+      "estimate": false,
+      "basis": "IFRS연결",
+      "value": ""
+    },
+    {
+      "metric": "배당성향(%)",
+      "period_type": "최근 분기 실적",
+      "period": "2026.09",
+      "estimate": true,
+      "basis": "IFRS연결",
+      "value": ""
+    }
+  ]
+}
