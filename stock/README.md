@@ -17,3 +17,15 @@ python stock\convert.py --ssh bigstat /mnt/data/stock stock_daily
 ```
 
 비밀번호는 SSH 프롬프트에 입력하고 완료될 때까지 터미널을 열어 둔다.
+
+## 1차 발표 전 기간 시장·재무 자료
+
+원격 표본 결과 `stock/results/pilot_remote.json`이 있는 상태에서 프로젝트 루트의 Windows 터미널에서 실행한다.
+
+```cmd
+python stock\archive_full.py
+```
+
+한 번 SSH 인증 후 서버에서 표본을 다시 대조하고 날짜 폴더를 시간순으로 읽는다. 시세 CSV와 별도로 로컬의 `stock_archive.sqlite3`에 저장한다. 날짜 시작·완료 및 정상·부분·실패 건수가 출력된다. 연결이 끊기면 같은 명령으로 재개한다. 실행시간은 날짜별 진행 속도로 확인한다.
+
+`days`에는 완료 날짜별 원본 파일 수와 전송 해시, `observations`에는 파일별 종목명·코드·시장·업종·시총·PBR·페이지 기준일 또는 오류 사유가 있다. 부분은 필드가 비거나 날짜가 다른 경우를 포함하므로 재무표가 없는 상품도 여기에 포함된다. 같은 내용의 재무표는 `snapshots`에 압축해 한 번만 저장한다. `financial_changes` 뷰에서 직전 관측일과 변경 전후 표의 키를 조회할 수 있다. 수집일과 페이지 거래일의 대조, 종목 종류 확정 및 오류 재검토는 분석 전 단계다.
