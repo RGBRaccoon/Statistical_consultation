@@ -259,3 +259,5 @@ save(pd.DataFrame(cross,columns=["quarter","high","improving","n","return"]),"ma
 import volume_events
 volume_events.OUT=OUT
 volume_events.main(eligibility=market.groupby("code").day.agg(list).to_dict(),calendar_path="stock/results/calendar.csv")
+from volume_before_after import draw
+draw(OUT)
