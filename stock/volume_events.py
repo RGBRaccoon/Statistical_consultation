@@ -67,8 +67,8 @@ def accumulate(target, returns, control, event):
     target[usable, 2] += control_sum[usable] / n_control[usable] * n_event[usable]
 
 
-def main(begin=None, end=None):
-    cal = pd.read_csv(OUT / "calendar.csv")
+def main(begin=None, end=None, eligibility=None, calendar_path=None):
+    cal = pd.read_csv(calendar_path or OUT / "calendar.csv")
     days = pd.Index(cal.loc[cal.calendar, "day"])
     active = np.ones(len(days), dtype=bool) if begin is None else (days >= begin) & (days <= end)
     history = days
@@ -82,11 +82,15 @@ def main(begin=None, end=None):
         raise ValueError("입력 CSV 없음")
     rows = off_calendar = populated = 0
     for path in files:
+        if eligibility is not None and path.stem not in eligibility:
+            continue
         data = pd.read_csv(path, usecols=["거래일", "거래량", "종가"], index_col="거래일")
         rows += len(data)
         off_calendar += (~data.index.isin(days)).sum()
         data = data.reindex(history)
         ratio = baseline_ratio(data["거래량"].to_numpy(float))[active]
+        if eligibility is not None:
+            ratio[~days.isin(eligibility[path.stem])] = np.nan
         data = data.loc[days]
         populated += int(np.isfinite(ratio).any())
         close = data["종가"].to_numpy(float)
