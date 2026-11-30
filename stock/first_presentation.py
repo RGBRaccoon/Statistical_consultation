@@ -41,6 +41,8 @@ and json_extract(fields,'$.market') in ('코스피','코스닥')""",db)
 market["pbr"]=pd.to_numeric(market.pbr,errors="coerce")
 days=pd.Index(pd.read_csv("stock/results/kospi_sessions.csv").day)
 market=market[market.day.isin(days)].copy()
+from quarterly_top30 import quarterly_table
+quarterly_table(market, OUT)
 market["t"]=days.get_indexer(market.day)
 price={}
 for code in market.code.unique():
