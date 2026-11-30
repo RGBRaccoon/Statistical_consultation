@@ -74,7 +74,6 @@ a,b=counts.index[[0,-1]]
 aa=counts.reindex(days[:20]).idxmax()
 bb=counts.reindex(days[-20:][::-1]).idxmax()
 rank=[endpoints(a,b,"raw"),endpoints(aa,bb,"coverage")]
-plot(pd.Series(rank,index=["실제 양 끝","관측 충실일"]), "q1","시가총액 상위 30개 중 말기에 남은 종목 수")
 p=market[["code","t","sector","cap"]].copy()
 p["day"]=days.take((p.t+1).clip(upper=len(days)-1))
 p=p[p.t<len(days)-1].merge(ret.stack().rename("ret").reset_index().set_axis(["day","code","ret"],axis=1),on=["day","code"])
