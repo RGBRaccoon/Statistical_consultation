@@ -1,5 +1,7 @@
 ﻿# 종목별 일별 시세 CSV
 
+발표·분석 결과는 [주식 프로젝트 보고서 모음](../reports/README.md)에서 확인할 수 있다.
+
 Python 3.10 이상과 beautifulsoup4가 필요하다. 서버에 저장된 모든 YYYY-MM-DD/종목코드.html을 순서대로 읽는다.
 
 ```sh
