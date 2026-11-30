@@ -12,6 +12,23 @@ import archive_full
 from archive_full import packed, receive, remote_run, setup
 
 
+def test_disconnect_before_first_day_preserves_ssh_status(monkeypatch):
+    import subprocess
+    import sys
+
+    launch = subprocess.Popen
+
+    def disconnected(command, **options):
+        return launch([sys.executable, "-c", "raise SystemExit(255)"], **options)
+
+    monkeypatch.setattr(archive_full.subprocess, "Popen", disconnected)
+    db = sqlite3.connect(":memory:")
+    setup(db)
+    with pytest.raises(SystemExit, match="255"):
+        archive_full.transfer("bigstat", "pass\n" * 20000, db)
+    assert db.execute("select count(*) from days").fetchone() == (0,)
+
+
 def test_interrupted_day_is_retried():
     db = sqlite3.connect(":memory:")
     setup(db)

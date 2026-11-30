@@ -8,6 +8,7 @@ import re
 import sqlite3
 import subprocess
 import sys
+from tempfile import TemporaryFile
 import zlib
 from functools import lru_cache
 from pathlib import Path
@@ -135,6 +136,10 @@ def setup(db):
     """)
 
 
+class InterruptedTransfer(ValueError):
+    pass
+
+
 def receive(stream, db):
     day = None
     finished = False
@@ -175,9 +180,25 @@ def receive(stream, db):
             else:
                 raise ValueError("전송 순서 오류")
         if not finished or day is not None:
-            raise ValueError("전송 중단. 같은 명령으로 재개하십시오.")
+            raise InterruptedTransfer("전송 중단. 같은 명령으로 재개하십시오.")
     finally:
         db.rollback()
+
+
+def transfer(host, script, db):
+    with TemporaryFile() as source:
+        source.write(script.encode())
+        source.seek(0)
+        with subprocess.Popen(["ssh", "-T", host, "python3 -"], stdin=source, stdout=subprocess.PIPE) as proc:
+            try:
+                receive(proc.stdout, db)
+                if proc.wait():
+                    raise SystemExit(f"SSH 종료 코드 {proc.returncode}. 위 SSH 메시지를 확인하십시오.")
+            except InterruptedTransfer as exc:
+                raise SystemExit(f"SSH 종료 코드 {proc.wait()}. {exc}") from None
+            finally:
+                if proc.poll() is None:
+                    proc.kill()
 
 
 def main():
@@ -198,17 +219,8 @@ def main():
                   "from urllib.parse import parse_qs,urlsplit\nfrom bs4 import BeautifulSoup\n"
                   + "\n".join(inspect.getsource(f) for f in functions)
                   + f"\nremote_run(Path('/mnt/data/stock'),{set(complete)!r},{checks!r})\n")
-        print(f"SSH 연결 · 완료 날짜 {len(complete)}개 · {args.output.resolve()}", flush=True)
-        with subprocess.Popen(["ssh", "-T", args.ssh, "python3 -"], stdin=subprocess.PIPE, stdout=subprocess.PIPE) as proc:
-            try:
-                proc.stdin.write(script.encode())
-                proc.stdin.close()
-                receive(proc.stdout, db)
-                if proc.wait():
-                    raise RuntimeError("SSH 비정상 종료")
-            finally:
-                if proc.poll() is None:
-                    proc.kill()
+        print(f"SSH 접속 시도 · 기존 저장 {len(complete)}일 · {args.output.resolve()}", flush=True)
+        transfer(args.ssh, script, db)
         print("전 기간 전송 완료 · 날짜, 파일, 부분, 실패", db.execute(
             "select count(*),sum(n),sum(partial),sum(failed) from days").fetchone())
 
