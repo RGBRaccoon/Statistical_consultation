@@ -75,7 +75,30 @@ def fast_read(path, cache):
                 bps_period=period[0] if period else None, financials=cells)
 
 
-def remote_run(root, completed, checks):
+def read_record(path, read, cache):
+    try:
+        return read(path, cache)
+    except (OSError, ValueError, IndexError, AttributeError) as exc:
+        return dict(file=path.name, error=str(exc))
+
+
+def init_reader(fast):
+    global worker_reader, worker_cache
+    worker_reader = fast_read if fast else lambda path, cache: examine(path)
+    worker_cache = {}
+
+
+def worker_record(path):
+    # 프로세스마다 캐시가 과도하게 커지는 것을 방지한다.
+    if len(worker_cache) >= 512:
+        worker_cache.clear()
+    return read_record(path, worker_reader, worker_cache)
+
+
+def remote_run(root, completed, checks, workers=1):
+    from multiprocessing import get_context
+    from contextlib import nullcontext
+    import time
     try:
         import lxml.html
         read = fast_read
@@ -92,6 +115,15 @@ def remote_run(root, completed, checks):
     folders = sorted(p for p in root.iterdir() if p.is_dir() and re.fullmatch(r"\d{4}-\d\d-\d\d", p.name))
     if not folders or not set(completed).issubset(p.name for p in folders):
         raise ValueError("날짜 폴더 목록 불일치")
+    pool_context = (get_context("fork").Pool(workers, initializer=init_reader, initargs=(read is fast_read,))
+                    if workers > 1 else nullcontext(None))
+    print(f"원격 파서 {('lxml' if read is fast_read else 'BeautifulSoup')} · 작업자 {workers}개", file=sys.stderr, flush=True)
+    with pool_context as pool:
+        stream_days(folders, completed, pool, read, cache)
+
+
+def stream_days(folders, completed, pool, read, cache):
+    import time
     sent = set()
     for folder in folders:
         if folder.name in completed:
@@ -101,23 +133,23 @@ def remote_run(root, completed, checks):
         out.write(packed(["begin", folder.name, len(files)]) + b"\n")
         out.flush()
         checksum = hashlib.sha256()
-        for path in files:
-            try:
-                row = read(path, cache)
-                cells = row.pop("financials")
-                if cells:
-                    key = hashlib.sha256(packed(cells)).hexdigest()
-                    row["snapshot"] = key
-                    if key not in sent:
-                        out.write(packed(["snapshot", key, cells]) + b"\n")
-                        sent.add(key)
-            except (OSError, ValueError, IndexError, AttributeError) as exc:
-                row = dict(file=path.name, error=str(exc))
+        started = time.monotonic()
+        rows = (pool.imap(worker_record, files, chunksize=16) if pool
+                else (read_record(path, read, cache) for path in files))
+        for row in rows:
+            cells = row.pop("financials", None)
+            if cells:
+                key = hashlib.sha256(packed(cells)).hexdigest()
+                row["snapshot"] = key
+                if key not in sent:
+                    out.write(packed(["snapshot", key, cells]) + b"\n")
+                    sent.add(key)
             line = packed(["row", row]) + b"\n"
             checksum.update(line)
             out.write(line)
         out.write(packed(["end", checksum.hexdigest()]) + b"\n")
         out.flush()
+        print(f"{folder.name} 처리 속도 {len(files)/max(time.monotonic()-started, 0.001):.1f}건/초", file=sys.stderr, flush=True)
     sys.stdout.buffer.write(packed(["done", len(folders)]) + b"\n")
 
 
@@ -204,8 +236,11 @@ def transfer(host, script, db):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ssh", default="bigstat")
+    parser.add_argument("--workers", type=int, default=1, help="원격 서버의 병렬 파서 프로세스 수")
     parser.add_argument("--output", type=Path, default=Path("stock_archive.sqlite3"))
     args = parser.parse_args()
+    if args.workers < 1:
+        parser.error("--workers는 양수여야 합니다")
     pilot = json.loads(Path(__file__).with_name("results").joinpath("pilot_remote.json").read_text(encoding="utf8"))
     checks = [(day, row["file"], hashlib.sha256(packed(row)).hexdigest())
               for day, section in pilot["dates"].items() for row in section["samples"]]
@@ -214,11 +249,12 @@ def main():
     with sqlite3.connect(args.output) as db:
         setup(db)
         complete = [r[0] for r in db.execute("select day from days")]
-        functions = (txt, number, table_records, cap_value, examine, packed, financial_snapshot, fast_read, remote_run)
+        functions = (txt, number, table_records, cap_value, examine, packed, financial_snapshot, fast_read,
+                     read_record, init_reader, worker_record, stream_days, remote_run)
         script = ("import sys,re,json,hashlib\nfrom pathlib import Path\nfrom functools import lru_cache\n"
                   "from urllib.parse import parse_qs,urlsplit\nfrom bs4 import BeautifulSoup\n"
                   + "\n".join(inspect.getsource(f) for f in functions)
-                  + f"\nremote_run(Path('/mnt/data/stock'),{set(complete)!r},{checks!r})\n")
+                  + f"\nremote_run(Path('/mnt/data/stock'),{set(complete)!r},{checks!r},{args.workers})\n")
         print(f"SSH 접속 시도 · 기존 저장 {len(complete)}일 · {args.output.resolve()}", flush=True)
         transfer(args.ssh, script, db)
         print("전 기간 전송 완료 · 날짜, 파일, 부분, 실패", db.execute(

@@ -12,6 +12,15 @@ import archive_full
 from archive_full import packed, receive, remote_run, setup
 
 
+def test_process_workers_preserve_file_order_and_errors(tmp_path):
+    from multiprocessing import get_context
+    paths = [tmp_path / f"{code:06}.html" for code in range(40)]
+    with get_context("spawn").Pool(2, initializer=archive_full.init_reader, initargs=(False,)) as pool:
+        rows = list(pool.imap(archive_full.worker_record, paths, chunksize=16))
+    assert [r["file"] for r in rows] == [p.name for p in paths]
+    assert all("error" in r for r in rows)
+
+
 def test_disconnect_before_first_day_preserves_ssh_status(monkeypatch):
     import subprocess
     import sys
