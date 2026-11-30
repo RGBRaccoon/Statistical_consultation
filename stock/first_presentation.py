@@ -156,7 +156,6 @@ plot(relations.rename(columns={"margin":"이익률 수준","improve":"전년 대
 panel["tier"]=panel.groupby("quarter").debt.transform(lambda x:pd.qcut(x.rank(method="first"),3,labels=False))
 debt=panel.groupby("tier")[["crash0.1","ordinary0.1","crash0.05","ordinary0.05"]].mean()
 save(debt,"debt_volatility")
-plot(debt.iloc[:,:2].set_axis(["하위","중위","상위"]).set_axis(["급락일","보통날"],axis=1),"f4","부채비율별 다음 분기 업종 일수익률 표준편차","bar","%")
 events=[]
 for code,g in market.sort_values("t").groupby("code"):
     prev=None
@@ -186,7 +185,8 @@ save(curves,"earnings_response")
 plot(curves.rename(columns={-1:"하회",0:"일치",1:"상회"})*100,"f2","실적 첫 관측 전후 업종 차감 누적수익률","line","%p")
 errors=ev.groupby("sector").agg(n=("error","size"),median_error=("error","median"),relative=("relative","median"),miss=("direction",lambda x:(x<0).mean()))
 save(errors,"forecast_errors")
-plot(errors.nlargest(10,"n").miss.sort_values()*100,"f3","사건 수 상위 10개 업종의 실적 하회 비율","barh","")
+from financial_distributions import draw as draw_financial_distributions
+draw_financial_distributions(OUT)
 def lowpbr(first,last):
     f=market[(market.day==first)&(market.pbr>0)&(market.pbr<1)].join(metrics,on="snapshot").set_index("code")
     end=market[market.day==last].set_index("code")
