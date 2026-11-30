@@ -197,7 +197,8 @@ def lowpbr(first,last):
     return f
 lp=lowpbr(a,b)
 save(lp[["name","sector","pbr","roe","roe_group","end_pbr","status","ret"]],"low_pbr")
-plot(lp.status.value_counts(),"f5","초기 저PBR 종목의 말기 상태")
+from pbr_history import draw as draw_pbr_history
+draw_pbr_history(OUT)
 print("rank",a,b,aa,bb,rank,"counts",len(market),market.code.nunique(),"disp",disp.iloc[[0,-1],0].tolist(),"corr",corr.median().to_dict(),"margin",relations.median().to_dict(),"events",len(ev),len(paths),"debt",debt.to_dict(),"pbr",lp.status.value_counts().to_dict(),lp.groupby("roe_group").ret.median().to_dict(),flush=True)
 
 # 사건별 과거 관측만 사용하여 분기 전망 수정 경로를 복원한다.
