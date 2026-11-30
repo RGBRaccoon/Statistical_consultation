@@ -156,7 +156,7 @@ def load():
     return days, codes, np.array(prices).T, np.array(sig).transpose(1, 2, 0)
 
 
-def simulate(days, codes, px, signals_, name, fee):
+def simulate(days, codes, px, signals_, name, fee, start=60):
     cash = np.full(len(codes), 2e6)
     qty = np.zeros(len(codes), int)
     last = np.zeros(len(codes))
@@ -167,7 +167,8 @@ def simulate(days, codes, px, signals_, name, fee):
     bought = np.zeros(len(codes), bool)
     trades = []
     daily = []
-    for t in range(60, len(days)):
+    fraction = 0.0
+    for t in range(start, len(days)):
         p = px[t]
         ok = np.isfinite(p)
         last[ok] = p[ok]
@@ -256,13 +257,13 @@ def simulate(days, codes, px, signals_, name, fee):
     return daily, trades
 
 
-def run():
+def run(start=60):
     days, codes, px, sigs = load()
     daily = []
     ledger = []
     for fee in [0, 0.0015, 0.003]:
         for i, name in enumerate(NAMES):
-            d, t = simulate(days, codes, px, sigs[min(i, 4)], name, fee)
+            d, t = simulate(days, codes, px, sigs[min(i, 4)], name, fee, start)
             daily.extend(d)
             ledger.extend(t)
     eq = pd.DataFrame(
@@ -332,10 +333,10 @@ def run():
     for code, (day, ratio) in ACTIONS.items():
         if code in codes:
             px[days >= day, codes.index(code)] *= ratio
-    signal_eval(days, px, sigs)
+    signal_eval(days, px, sigs, start)
 
 
-def signal_eval(days, px, sigs):
+def signal_eval(days, px, sigs, start=60):
     rng = np.random.default_rng(42)
     results = []
     quarters = days.to_period("Q")
@@ -356,9 +357,9 @@ def signal_eval(days, px, sigs):
                 for m in metrics
             ]
             for sign in [1, -1]:
-                for q in [*quarters[60:].unique(), "ALL"]:
+                for q in [*quarters[start:].unique(), "ALL"]:
                     ids = np.flatnonzero(
-                        (np.arange(len(days)) >= 60)
+                        (np.arange(len(days)) >= start)
                         & ((quarters == q) if q != "ALL" else True)
                     )
                     # 미래 가격이 없거나 대조군이 전무한 날짜는 분모에서 제외.

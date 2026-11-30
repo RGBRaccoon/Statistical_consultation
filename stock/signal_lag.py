@@ -8,7 +8,7 @@ import pandas as pd
 from study import ACTIONS, OUT, FIELDS
 
 
-def main():
+def main(output_path=Path(".tmp/signal_lag.json")):
     raw = pd.read_csv(OUT / "timing_raw.csv", dtype={"code": str})
     calendar = pd.read_csv(OUT / "calendar.csv")
     days = pd.Index(calendar.loc[calendar.calendar, "day"])
@@ -74,7 +74,7 @@ def main():
     ],columns=["항목","내용"])
     print(sheets["전략 종합"].to_string(index=False))
     output = {k:[list(v.columns),*json.loads(v.to_json(orient="values",force_ascii=False))] for k,v in sheets.items()}
-    Path(".tmp/signal_lag.json").write_text(json.dumps(output,ensure_ascii=False),encoding="utf8")
+    output_path.write_text(json.dumps(output,ensure_ascii=False),encoding="utf8")
 
 
 if __name__ == "__main__":

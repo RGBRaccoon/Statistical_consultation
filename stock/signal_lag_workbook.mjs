@@ -6,7 +6,7 @@ import os from "node:os";
 const lib = path.join(os.homedir(), ".cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/@oai/artifact-tool/dist/artifact_tool.mjs");
 const { Workbook, SpreadsheetFile } = await import(pathToFileURL(lib));
 const book = Workbook.create();
-const sheets = JSON.parse(await fs.readFile(".tmp/signal_lag.json", "utf8"));
+const sheets = JSON.parse(await fs.readFile(process.argv[2] ?? ".tmp/signal_lag.json", "utf8"));
 for (const [name, rows] of Object.entries(sheets)) {
   const sheet = book.worksheets.add(name);
   const header = rows[0];
@@ -26,4 +26,4 @@ for (const [name, rows] of Object.entries(sheets)) {
   }
 }
 const out = await SpreadsheetFile.exportXlsx(book);
-await out.save("stock/results/signal_lag.xlsx");
+await out.save(process.argv[3] ?? "stock/results/signal_lag.xlsx");

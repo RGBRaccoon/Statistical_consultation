@@ -67,9 +67,12 @@ def accumulate(target, returns, control, event):
     target[usable, 2] += control_sum[usable] / n_control[usable] * n_event[usable]
 
 
-def main():
+def main(begin=None, end=None):
     cal = pd.read_csv(OUT / "calendar.csv")
     days = pd.Index(cal.loc[cal.calendar, "day"])
+    active = np.ones(len(days), dtype=bool) if begin is None else (days >= begin) & (days <= end)
+    history = days
+    days = days[active]
     quarter = pd.to_datetime(days).to_period("Q").astype(str)
     quarters = quarter.unique()
     slices = [np.flatnonzero(quarter == q) for q in quarters]
@@ -82,8 +85,9 @@ def main():
         data = pd.read_csv(path, usecols=["거래일", "거래량", "종가"], index_col="거래일")
         rows += len(data)
         off_calendar += (~data.index.isin(days)).sum()
-        data = data.reindex(days)
-        ratio = baseline_ratio(data["거래량"].to_numpy(float))
+        data = data.reindex(history)
+        ratio = baseline_ratio(data["거래량"].to_numpy(float))[active]
+        data = data.loc[days]
         populated += int(np.isfinite(ratio).any())
         close = data["종가"].to_numpy(float)
         close[close <= 0] = np.nan

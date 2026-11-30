@@ -20,7 +20,7 @@ RULES = {
 }
 
 
-def main():
+def main(start=60):
     cal = pd.read_csv(OUT / "calendar.csv")
     days = pd.DatetimeIndex(cal.loc[cal.calendar, "day"])
     trades = pd.read_csv(OUT / "trades.csv", dtype={"code": str}, parse_dates=["entry", "exit"])
@@ -60,7 +60,7 @@ def main():
                 assert not forced or exit_day == len(days)-1
                 fills[entry-1, 1] = (entry, "최초 매수" if name == "BH" else None, trade)
                 fills[exit_day if forced else entry+sell[0], -1] = (exit_day, "평가 종료 청산" if forced else None, trade)
-            events = {(t, int(sig[t])) for t in np.flatnonzero(np.isin(sig, [-1, 1])) if 59 <= t < len(days)-1}
+            events = {(t, int(sig[t])) for t in np.flatnonzero(np.isin(sig, [-1, 1])) if start-1 <= t < len(days)-1}
             for t, sign in sorted(events | fills.keys()):
                 k, special, trade = fills.get((t, sign), (None, None, None))
                 row = dict(strategy=name, code=code, side="매수" if sign==1 else "매도",
@@ -94,7 +94,7 @@ def main():
     plt.rcParams["font.family"] = "Malgun Gothic"
     fig, axes = plt.subplots(6, 1, figsize=(14,12), sharex=True, sharey=True)
     for ax, name in zip(axes, NAMES):
-        ax.plot(chart_price.iloc[60:], color="#8593a4", lw=1)
+        ax.plot(chart_price.iloc[start:], color="#8593a4", lw=1)
         for side, marker, color in [("매수","^","#076b53"), ("매도","v","#b2383a")]:
             g = data[(data.code==codes.iloc[0]) & (data.strategy==name) & (data.side==side)].dropna(subset=["fill_day"])
             ax.scatter(g.fill_day,g.fill_price,marker=marker,color=color,s=35,label=side,zorder=3)
