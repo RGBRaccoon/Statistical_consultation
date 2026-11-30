@@ -21,7 +21,8 @@ for (const [name, rows] of Object.entries(sheets)) {
     const col = String.fromCharCode(65+i);
     const range = sheet.getRange(col+"1:"+col+rows.length);
     range.format.columnWidth = field==="조건" ? 60 : field==="내용" ? 108 : 16;
-    if (field==="도달평균일") range.setNumberFormat("0.00");
+    if (field.includes("평균일")) range.setNumberFormat("0.00");
+    if (field.endsWith("률")) range.setNumberFormat("0.00%");
   }
 }
 const out = await SpreadsheetFile.exportXlsx(book);
