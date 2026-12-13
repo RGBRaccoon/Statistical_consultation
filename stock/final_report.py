@@ -44,6 +44,7 @@ for path in sorted(reports.glob('0[1-5]_*.md')):
             audit.append((path.name,heading,kind,line,' / '.join(dict.fromkeys(sources)), '근거 위치 연결' if sources else '별도 근거 확인 필요'))
         section.clear()
     for line in path.read_text(encoding="utf8").splitlines():
+        line = re.sub(r"data:image/[^;]+;base64,[A-Za-z0-9+/=]+", "내장 이미지", line)
         if line.startswith('#'):flush();heading=line.strip('# ')
         else:section.append(line)
     flush()
@@ -106,6 +107,7 @@ for v in d.query("era==2019 and cohort=='상위300' and end=='2026-09-02'").iter
     block.append(f"|{names[v.strategy]}|{v.trades:,}|{100*v.avg_win:+.2f}%|{100*v.avg_loss:+.2f}%|{v.pnl:+,.0f}|{100*v.mdd:.2f}%|{v.ending_position:,.0f}|")
 s=s.replace("## 신호가 맞는", "\n".join(block)+"\n\n## 신호가 맞는")
 p=reports/'13_최종_보고서.md';p.write_text(s,encoding='utf8')
-img=out/'period_comparison.png';nbtext=s.replace('../stock/results/final/period_comparison.png','attachment:period_comparison.png')
-cell={'cell_type':'markdown','metadata':{},'source':nbtext.splitlines(True),'attachments':{img.name:{'image/png':base64.b64encode(img.read_bytes()).decode()}}}
-p.with_suffix('.ipynb').write_text(json.dumps({'cells':[cell],'metadata':{},'nbformat':4,'nbformat_minor':4},ensure_ascii=False,indent=1),encoding='utf8')
+import sys
+sys.path.insert(0, str(reports.resolve()))
+from embed_images import export
+export(p)

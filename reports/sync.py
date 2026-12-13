@@ -82,6 +82,12 @@ if __name__ == "__main__":
     while True:
         try:
             sync()
+            from embed_images import export
+            for report in REPORTS.glob("[0-9][0-9]_*.md"):
+                outputs = [report.with_suffix(ext) for ext in (".html", ".ipynb")]
+                if any(not out.exists() or out.stat().st_mtime_ns < report.stat().st_mtime_ns for out in outputs):
+                    export(report)
+            sync()
         except OSError as exc:
             if not watch:
                 raise

@@ -1,0 +1,83 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>12_기간_확대_수집_계획</title><style>body{font:17px/1.65 system-ui,sans-serif;max-width:76rem;margin:auto;padding:2rem}img{max-width:100%;height:auto}table{display:block;overflow:auto;border-collapse:collapse}th,td{padding:.35em .65em;border:1px solid #aaa}</style><main><h1>기간 확대 수집 · 인증키 없는 연도별 일봉</h1>
+<h2>우선 경로와 실제 확보량</h2>
+<p>FinanceData/marcap의 공개 Parquet 6개를 HTTPS로 내려받았다. 주소는 https://raw.githubusercontent.com/FinanceData/marcap/master/data/marcap-2019.parquet 형태로 연도만 바꾼다. 2019~2024년 전체 파일은 137,892,466바이트이고 원 단위 Amount와 고가·저가·종가·거래량·시장·종목코드를 제공한다. 로컬 원본은 stock_history/raw/marcap/에 보존했고 manifest.csv에 연도별 행 수·종목 수·기간·해시를 기록했다. <a href="https://github.com/FinanceData/marcap/tree/master/data">배포처</a></p>
+<h2>기존 자료와 연결하는 방법</h2>
+<p>2024-03-27~04-30의 기존 50종목 캐시 950행이 모두 연결됐다. 고가·저가·종가는 각 950행 일치했지만 거래량 일치는 0행이었고 거래대금도 100만원 이내 일치가 0행이었다. 예를 들어 3월 27일 삼성전자 거래량은 기존 17,220,616주, marcap 17,424,595주다. 집계 시점이나 거래 범위의 차이는 아직 확인되지 않았다. 2024년 파일의 시장 표시는 KOSPI·KOSDAQ·KOSDAQ GLOBAL·KONEX이며 ETF·ETN의 역사적 포괄 범위는 미검증이다.</p>
+<p>장기 실험은 거래량·거래대금의 정의가 중간에 바뀌지 않도록 같은 배포처의 2025·2026년 파일까지 확보하고 기존 평가 종료일에 맞춰 자르는 방식을 우선한다. 새 자료로 준비기간 거래대금 순위를 계산하고, 기존 50종목·같은 기간에서 전략을 재실행해 출처 변경의 영향을 따로 측정한다. 연도별 상장·폐지 코드 포함 여부와 기업행동은 검증 후 표본 범위를 확정한다.</p>
+<h2>보조 경로 · Yahoo 가격 검산</h2>
+<p>한국 주식의 과거 가격·거래량을 Python yfinance로 내려받는다. 이 경로는 사용자가 발급받을 API 키가 없으며 필요한 준비물은 Python 패키지와 Yahoo Finance에 연결되는 인터넷이다. Yahoo의 응답과 티커별 과거 보존 범위는 실제 호출로 검증한다. <a href="https://github.com/ranaroussi/yfinance">yfinance 프로젝트</a></p>
+<h2>첫 호출과 통과 조건</h2>
+<p>프로젝트 전용 환경에 python -m pip install yfinance로 설치한다. 다음은 삼성전자 한 종목의 실제 조회 형식이다. end는 제외되는 경계다.</p>
+<pre><code class="language-python">import yfinance as yf
+
+daily = yf.Ticker(&quot;005930.KS&quot;).history(
+    start=&quot;2019-01-01&quot;, end=&quot;2024-05-01&quot;, interval=&quot;1d&quot;,
+    auto_adjust=False, actions=True, raise_errors=True,
+)
+print(len(daily), daily.index.min(), daily.index.max(), daily.columns.tolist())
+</code></pre>
+<p>날짜·High·Low·Close·Volume, 첫 거래일과 마지막 거래일을 확인한다. Adj Close와 분할·배당 이벤트는 별도 보존한다. auto_adjust=False를 지정해도 공급자의 분할 처리 방식이 기존 HTML과 같다고 가정할 수 없다. 2024-03-27~04-30 중첩기간의 일별 공통 행과 알려진 분할 전후 가격·거래량을 대조한다. 불일치 사유가 해결된 열만 연결한다.</p>
+<h2>얼마나 수집하는가</h2>
+<ol>
+<li>목표는 2019년 첫 거래일부터 2024-03-26까지 약 5년 3개월의 신규 일봉과 2024-04-30까지의 검산용 중첩 구간이다. 기존 4,813개 코드를 출발 목록으로 삼아 보관된 시장 분류에서 유가증권은 .KS, 코스닥은 .KQ 후보를 만든다. 종목명·시장·거래 통화를 확인하고, 코넥스·폐지·코드 변경·미확인 상품은 별도 기록한다. 과거 상장 목록과 대조해야 2019년 당시 전 시장의 누락 규모를 알 수 있다.</li>
+<li>보통주·코스닥·ETF·기업행동 종목을 포함한 소규모 표본부터 검산하고 기존 50종목, 확대 300종목, 나머지 식별 가능 코드 순으로 진행한다. 같은 티커는 한 번만 조회한다. 한 티커당 기간 전체 history 호출 1회이므로 기존 코드만으로는 최대 4,813회, KOSPI 지수 ^KS11까지 최대 4,814회가 기준이다. 이는 라이브러리 호출 횟수로 인증 쿠키·재시도 등 내부 HTTP 요청 수는 다를 수 있다.</li>
+<li>stock_history/yahoo/{티커}.csv에 공급자 응답의 열을 보관하고 stock_history/manifest.csv에 시장·기대 기간·실제 기간·행 수·조회 시각·라이브러리 버전·해시·오류를 남긴다. 속도 제한은 대기 후 최대 3회 재시도하고 빈 응답은 누락으로 기록한다. 성공 파일은 체크포인트로 재사용한다.</li>
+<li><strong>거래대금 확보가 별도 과제다.</strong> Yahoo 일봉의 거래량과 종가만으로 일중 체결대금 합계는 복원할 수 없다. 가격·거래량 수집은 진행하되 거래대금 미확보는 결측으로 표시한다. 2019년 당시 거래대금 상위 표본을 재선정하려면 당시 실제 거래대금과 상장 목록을 별도로 확보한다. 2024년에 뽑은 50개 종목을 과거로 소급한 결과는 고정표본 참고치로 표시한다.</li>
+<li>완료 보고에는 시도·성공·부분 기간·실패 티커 수, 연도별 거래일과 코드 수, 저장 용량, 날짜 중복, 접합 차이, 거래대금 및 폐지 종목 미확보 범위를 적는다. 가격 수집 완료와 과거 거래대금 기준 실험 가능 여부를 각각 판정한다.</li>
+</ol>
+<h2>선택 사항 · 거래소 원본까지 별도 대조할 때</h2>
+<p>이 선택은 Yahoo 가격 수집의 선행 조건이 아니다. KRX를 쓰기로 한 경우 계정 소유자가 Data Marketplace 회원가입·로그인 후 OPEN API 홈의 ‘API 인증키 신청’을 제출하고 관리자 승인을 확인한다. 이어 서비스 목록에서 필요한 시장별 일별매매정보(유가증권·코스닥·코넥스·ETF·ETN)를 각각 찾아 ‘API 활용 신청’ 후 서비스별 승인 상태를 확인한다. 이용 목적은 본 프로젝트의 국내 종목 과거 일별 거래대금 검산 및 학술 발표로 기재할 수 있다. 승인 소요시간은 미확인이다. <a href="https://openapi.krx.co.kr/contents/OPP/MAIN/main/index.cmd">신청 홈페이지</a> · <a href="https://openapi.krx.co.kr/contents/OPP/INFO/OPPINFO003.jsp">공식 신청 순서</a></p>
+<p>승인된 키는 로컬 수집 프로세스의 환경변수 KRX_API_KEY로 전달하고 HTTPS 요청 헤더 AUTH_KEY에 넣는다. 첫 검증은 sto/stk_bydd_trd의 basDd=20240401 응답에서 005930의 누적 거래대금을 기존 값과 단위 환산해 대조하는 것이다. 인증 실패 시 키 발급 승인과 해당 서비스 활용 승인을 각각 확인한다. 키가 필요한 이 보완 경로는 현재 미실행이다.</p>
+<h2>2026-12-04 첫 호출 결과</h2>
+<p>위 조건으로 yfinance 1.8.0에서 005930.KS를 키 없이 조회했다. 2019-01-02~2024-04-30 총 1,313행이며 2024-04-01 종가 82,000원, 거래량 20,116,513주였다. 실제 응답에는 OHLC, Adj Close, Volume, Dividends, Stock Splits가 있었고 거래대금 열은 없었다. 이는 한 종목 조회 검증이다. 전체 표본 수집과 기존 CSV 대조는 후속 단계다. 임시 폴더 설치에서 다른 패키지와의 버전 경고, 조회 시 bottleneck 버전 및 raise_errors 폐기 예정 경고가 발생했으므로 본 수집 환경은 전용 가상환경으로 고정한다.</p>
+<h2>2026-12-14 동일 표본 재실험 결과</h2>
+<p>2025년 696,524행과 2026년 12월 11일까지 667,678행을 추가 수집했다. 기존 50종목과 같은 시장일 592일에 연결된 29,600행을 사용했다. 앞 60일은 준비기간으로 두고 2024-06-26~2026-09-02에 기존 모의매매 함수와 편도 비용 0.15%를 적용했다.</p>
+<table>
+<thead>
+<tr>
+<th>전략</th>
+<th style="text-align: right;">기존 순수익률</th>
+<th style="text-align: right;">marcap 순수익률</th>
+<th style="text-align: right;">차이(%p)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>단순 보유</td>
+<td style="text-align: right;">127.72%</td>
+<td style="text-align: right;">127.72%</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr>
+<td>이동평균</td>
+<td style="text-align: right;">73.41%</td>
+<td style="text-align: right;">78.84%</td>
+<td style="text-align: right;">+5.42</td>
+</tr>
+<tr>
+<td>돈치안 돌파</td>
+<td style="text-align: right;">69.23%</td>
+<td style="text-align: right;">73.59%</td>
+<td style="text-align: right;">+4.36</td>
+</tr>
+<tr>
+<td>RSI 회복</td>
+<td style="text-align: right;">54.53%</td>
+<td style="text-align: right;">36.27%</td>
+<td style="text-align: right;">−18.26</td>
+</tr>
+<tr>
+<td>거래량 확인형 돌파</td>
+<td style="text-align: right;">43.69%</td>
+<td style="text-align: right;">48.70%</td>
+<td style="text-align: right;">+5.01</td>
+</tr>
+<tr>
+<td>볼린저 밴드</td>
+<td style="text-align: right;">17.38%</td>
+<td style="text-align: right;">25.57%</td>
+<td style="text-align: right;">+8.19</td>
+</tr>
+</tbody>
+</table>
+<p>단순 보유가 1위이고 이동평균이 능동 전략 중 1위인 결론은 두 자료에서 같았다. RSI와 거래량 확인형 돌파의 순서는 바뀌었다. 새 자료는 기존에 관측이 빠졌던 거래일도 포함한다. 위 차이에는 거래일 누락과 출처별 가격·거래량 차이의 영향이 함께 들어 있다. 재현 명령은 프로젝트 루트의 python stock/compare_marcap.py이다.</p></main></html>
