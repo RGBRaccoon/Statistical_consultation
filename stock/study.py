@@ -156,8 +156,8 @@ def load():
     return days, codes, np.array(prices).T, np.array(sig).transpose(1, 2, 0)
 
 
-def simulate(days, codes, px, signals_, name, fee, start=60):
-    cash = np.full(len(codes), 2e6)
+def simulate(days, codes, px, signals_, name, fee, start=60, capital_per_code=2e6):
+    cash = np.full(len(codes), float(capital_per_code))
     qty = np.zeros(len(codes), int)
     last = np.zeros(len(codes))
     basis = np.zeros(len(codes))
