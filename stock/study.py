@@ -156,7 +156,7 @@ def load():
     return days, codes, np.array(prices).T, np.array(sig).transpose(1, 2, 0)
 
 
-def simulate(days, codes, px, signals_, name, fee, start=60, capital_per_code=2e6):
+def simulate(days, codes, px, signals_, name, fee, start=60, capital_per_code=2e6, observer=None):
     cash = np.full(len(codes), float(capital_per_code))
     qty = np.zeros(len(codes), int)
     last = np.zeros(len(codes))
@@ -240,6 +240,11 @@ def simulate(days, codes, px, signals_, name, fee, start=60, capital_per_code=2e
         ):
             entitlement_value = fraction * last[codes.index("000500")]
         exposure = qty @ last + entitlement_value
+        if observer is not None:
+            values = qty * last
+            if entitlement_value:
+                values[codes.index("000500")] += entitlement_value
+            observer(t, cash, qty, values, inds, sells)
         equity = cash.sum() + exposure
         assert cash.min() > -1e-6 and equity > 0
         daily.append(

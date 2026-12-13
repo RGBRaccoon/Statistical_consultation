@@ -3,6 +3,18 @@ import pandas as pd
 from stock.study import simulate, signals, rsi
 
 
+def test_observer_records_open_position_without_a_round_trip():
+    days = pd.bdate_range("2020-01-01", periods=64)
+    px = np.full((64, 1), 100.0)
+    px[-1] = np.nan
+    log = []
+    def observe(t, cash, qty, value, buys, sells):
+        log.append((t, cash[0], qty[0], value[0], buys.tolist(), sells.tolist()))
+    daily, trades = simulate(days, ["A"], px, np.zeros_like(px), "BH", .0015, observer=observe)
+    assert not trades and log[0][4] == [0] and log[-1][2] > 0
+    assert log[-1][1] + log[-1][3] == daily[-1][3]
+
+
 def test_close_signal_executes_next_session_and_costs_both_legs():
     dates = pd.bdate_range("2024-01-01", periods=65)
     prices = np.full((65, 1), 100.0)
