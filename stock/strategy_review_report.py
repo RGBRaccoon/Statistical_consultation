@@ -1,5 +1,6 @@
 """검산된 집계 파일에서 한국어 통합 보고서와 오프라인 그림을 만든다."""
 
+import re
 import sys
 from pathlib import Path
 
@@ -33,6 +34,49 @@ def table(frame, digits=2):
 
 def num(x):
     return f"{x:+.2f}"
+
+
+def numbered_references(source):
+    publications = {
+        "https://ndlsearch.ndl.go.jp/en/books/R100000002-I000003143456": "Granville, J. E. (1960). A Strategy of Daily Stock Market Timing for Maximum Profit. 국립국회도서관 서지.",
+        "https://doi.org/10.1111/j.1540-6261.1992.tb04681.x": "Brock, W., Lakonishok, J., & LeBaron, B. (1992). Simple Technical Trading Rules and the Stochastic Properties of Stock Returns. The Journal of Finance.",
+        "https://cmtassociation.org/technically_speaking/technically-speaking-august-2006/": "CMT Association (2006). Technically Speaking, August 2006. J. Welles Wilder 인터뷰.",
+        "https://www.globatc.com/wp-content/uploads/2025/01/Turtle-Rules.pdf": "Faith, C. The Original Turtle Trading Rules. System 1 진입 및 청산 규칙.",
+        "https://www.bollingerbands.com/bollinger-band-rules": "Bollinger, J. Bollinger Band Rules. 개발자 공식 웹사이트.",
+        "https://doi.org/10.1111/0022-1082.00280": "Lee, C. M. C., & Swaminathan, B. (2000). Price Momentum and Trading Volume. The Journal of Finance.",
+        "https://www.sciencedirect.com/science/article/abs/pii/S0304405X0700195X": "Heston, S. L., & Sadka, R. (2008). Seasonality in the Cross-Section of Stock Returns. Journal of Financial Economics.",
+        "https://www.sciencedirect.com/science/article/pii/S030440760100077X": "Sullivan, R., Timmermann, A., & White, H. (2001). Dangers of Data Mining: The Case of Calendar Effects in Stock Returns. Journal of Econometrics.",
+        "https://www.nber.org/papers/w20439": "Daniel, K., & Moskowitz, T. J. (2014). Momentum Crashes. NBER Working Paper No. 20439.",
+        "https://doi.org/10.1111/0022-1082.00146": "Moskowitz, T. J., & Grinblatt, M. (1999). Do Industries Explain Momentum? The Journal of Finance.",
+    }
+    entries = {}
+
+    def cite(match):
+        label, url = match.groups()
+        if url not in entries:
+            description = (
+                publications[url]
+                if url.startswith("https://")
+                else f"프로젝트 자료. {label}. {Path(url).name}."
+            )
+            entries[url] = (len(entries) + 1, description)
+        return f"[{entries[url][0]}]"
+
+    # 재현 파일 목록은 직접 열 수 있게 두고 본문에서 인용한 자료만 번호를 부여한다.
+    body, reproduction = source.split("## 근거와 재현", 1)
+    body = re.sub(r"(?<!!)\[([^\]\n]+)\]\(([^)\s]+)\)", cite, body)
+    references = [
+        f"[{i}] {description} [자료 열기]({url})"
+        for url, (i, description) in entries.items()
+    ]
+    return (
+        body
+        + "## 근거와 재현"
+        + reproduction
+        + "\n\n## 참고문헌\n\n"
+        + "\n\n".join(references)
+        + "\n"
+    )
 
 
 def build():
@@ -392,7 +436,7 @@ def build():
 
 프로젝트 루트에서 `python stock/strategy_review.py`, 이어서 `python stock/strategy_review_report.py`를 실행하면 저장된 원장으로부터 표와 그림을 재생성할 수 있다.""")
     target = REPORTS / "14_전체_전략_통합분석.md"
-    target.write_text("\n\n".join(sections) + "\n", encoding="utf8")
+    target.write_text(numbered_references("\n\n".join(sections)), encoding="utf8")
     export(target)
 
 
