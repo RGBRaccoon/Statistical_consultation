@@ -1,0 +1,28 @@
+{
+  "files": [
+    "stock_history\\raw\\marcap\\2019.parquet",
+    "stock_history\\raw\\marcap\\2020.parquet",
+    "stock_history\\raw\\marcap\\2021.parquet",
+    "stock_history\\raw\\marcap\\2022.parquet",
+    "stock_history\\raw\\marcap\\2023.parquet",
+    "stock_history\\raw\\marcap\\2024.parquet",
+    "stock_history\\raw\\marcap\\2025.parquet",
+    "stock_history\\raw\\marcap\\2026.parquet"
+  ],
+  "inputs": 5216919,
+  "codes": 3368,
+  "first": "2019-01-02",
+  "trading_start": "2019-04-02",
+  "last": "2026-12-11",
+  "sessions": 1951,
+  "capital_per_code": 2000000,
+  "fee": 0.0015,
+  "strategies": [
+    "MA20",
+    "RSI14",
+    "Donchian",
+    "Bollinger",
+    "Volume",
+    "BH"
+  ]
+}
